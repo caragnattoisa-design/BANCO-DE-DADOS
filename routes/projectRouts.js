@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router } from 'express';
 const router = Router();
 
 //Banco em Memória - array de projetos
@@ -14,7 +14,7 @@ router.get('/', (req, res) => {
         projects,
         total: projects.length
     })
-});
+});""
 
 //POST /api/v1/projects - criar novo projeto
 router.post('/', (req, res) => {
