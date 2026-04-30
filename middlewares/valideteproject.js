@@ -19,5 +19,3 @@ return res.status (400).json ({ erros});
 }
    
 next (); // tudo ok para - passar o handler 
-
-}

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { valideteproject } from '../middlewares/valideteproject.js';
 const router = Router();
 
 //Banco em Memória - array de projetos
@@ -17,12 +18,9 @@ router.get('/', (req, res) => {
 });""
 
 //POST /api/v1/projects - criar novo projeto
-router.post('/', (req, res) => {
+router.post('/',valideteproject, (req, res) => {
     const { title, description } = req.body;
-    if (!title) {
-        return res.status(400).json({ error: "o campo title é obrigatório" });
-    }
-    const project = {
+    const project = { 
         id: parseInt(Date.now().toString()),
         title: title,
         description: description || '',
