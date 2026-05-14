@@ -62,4 +62,4 @@ router.delete('/:id', (req, res) => {
     res.sendStatus(204)
 });
 
-export default router;
+export default router
