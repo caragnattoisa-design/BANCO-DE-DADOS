@@ -18,4 +18,5 @@ export function valideteproject(req, res, next) {
 return res.status (400).json ({ erros});
 }
    
-next (); // tudo ok para - passar o handler 
+next (); // tudo ok para - passar o handler
+

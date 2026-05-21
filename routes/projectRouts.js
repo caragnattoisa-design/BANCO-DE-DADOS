@@ -1,5 +1,7 @@
-import { Router } from 'express';
-import { valideteproject } from '../middlewares/valideteproject.js';
+import { Router } from "express";
+import {validateProject} from '../middlewares/validateProject.js';
+import { list, create, getById, update, remove } from '../controllers/projectController.js';
+import { validateProject } from '../middlewares/validateProject.js';
 const router = Router();
 
 //Banco em Memória - array de projetos
@@ -8,6 +10,8 @@ let projects = [
     { id: 1002, title: "Um projeto Qualquer", description: "iniciado", createdAt: "" },
     { id: 1003, title: "Projeto Top", description: "iniciado", createdAt: "" }
 ];
+// GET /api/v1/projects
+router.get('/', list);
 
 //GET /api/v1/projects - listar todos os projetos
 router.get('/', (req, res) => {
@@ -15,12 +19,14 @@ router.get('/', (req, res) => {
         projects,
         total: projects.length
     })
-});""
+});
+// POST /api/v1/projects
+router.post('/', validateProject, create);
 
 //POST /api/v1/projects - criar novo projeto
-router.post('/',valideteproject, (req, res) => {
+router.post('/', validateProject, (req, res) => {
     const { title, description } = req.body;
-    const project = { 
+    const project = {
         id: parseInt(Date.now().toString()),
         title: title,
         description: description || '',
@@ -29,6 +35,8 @@ router.post('/',valideteproject, (req, res) => {
     projects.push(project);
     res.status(201).json(project);
 });
+// GET /api/v1/projects/:id
+router.get('/:id', getById);
 
 //GET /api/v1/projects/:id - buscar projeto pelo id
 router.get('/:id', (req, res) => {
@@ -39,9 +47,11 @@ router.get('/:id', (req, res) => {
     }
     res.json(project)
 });
+// PATCH /api/v1/projects/:id
+router.patch('/:id', validateProject, update);
 
 //PATCH /api/v1/projects/:id - atualizar projeto
-router.patch('/:id', (req, res) => {
+router.patch('/:id', validateProject, (req, res) => {
     const { id } = req.params;
     const index = projects.findIndex(p => p.id === parseInt(id));
     if (index === -1) {
@@ -61,5 +71,7 @@ router.delete('/:id', (req, res) => {
     projects.splice(index, 1);
     res.sendStatus(204)
 });
+// DELETE /api/v1/projects/:id
+router.delete('/:id', remove);
 
-export default router
+export default router;
