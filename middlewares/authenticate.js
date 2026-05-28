@@ -12,6 +12,7 @@ export function authenticate(req, res, nes) {
     
     }catch (err){
         return res.status(401).json(( erro: 'Token inválido ou expirado'));
+        
     }
 }
 

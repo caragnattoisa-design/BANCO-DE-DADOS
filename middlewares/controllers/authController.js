@@ -13,7 +13,14 @@ export function login(req, res) {
     const usuario = usuario.find(u => u.email === email);
 
 if (!usuario || usuario.senha !== senha){
-    
-} 
+    return res.status(401).json({ erro: 'Credenciais inválidas'});
+}
+const token = jwt.sign(
+    { userId: usuario.id},
+    process.env.jwt_SECRET,
+    { expiresIn: '1d'}
+);
+
+res.json({ token});
 
 }
